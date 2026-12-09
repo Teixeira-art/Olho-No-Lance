@@ -1,0 +1,604 @@
+/* =========================================
+   OLHO NO LANCE 4.0
+   Identidade visual esportiva
+   ========================================= */
+
+:root {
+    --background: #0b1010;
+    --surface: #141e1b;
+    --surface-hover: #1b2923;
+    --border: #263a30;
+    --primary: #39e58c;
+    --primary-dark: #1bb96b;
+    --text: #f1f5f3;
+    --muted: #91a59b;
+    --radius: 16px;
+}
+
+/* FUNDO PRINCIPAL */
+
+.stApp {
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(57, 229, 140, 0.07),
+            transparent 45%
+        ),
+        var(--background);
+    color: var(--text);
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+.block-container {
+    max-width: 1600px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+}
+
+/* TIPOGRAFIA */
+
+h1, h2, h3, h4 {
+    color: var(--text) !important;
+    letter-spacing: -0.035em;
+    font-weight: 750 !important;
+}
+
+h1 {
+    font-size: 2.6rem !important;
+}
+
+h2 {
+    font-size: 1.65rem !important;
+}
+
+h3 {
+    font-size: 1.2rem !important;
+}
+
+[data-testid="stCaptionContainer"] {
+    color: var(--muted);
+}
+
+/* MENU LATERAL */
+
+[data-testid="stSidebar"] {
+    background: linear-gradient(
+        180deg,
+        #14221b,
+        #0d1512
+    );
+    border-right: 1px solid var(--border);
+}
+
+[data-testid="stSidebarContent"] {
+    padding: 12px;
+}
+
+[data-testid="stSidebar"] h1 {
+    color: var(--primary) !important;
+    font-size: 1.7rem !important;
+    font-weight: 850 !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 6px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    padding: 12px 14px;
+    border-radius: 10px;
+    transition: background 0.2s ease;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: rgba(57, 229, 140, 0.08);
+}
+
+[data-testid="stSidebar"] label:has(input:checked) {
+    background: rgba(57, 229, 140, 0.12);
+    border-left: 3px solid var(--primary);
+}
+
+/* CARTÕES DE INDICADORES */
+
+[data-testid="stMetric"] {
+    background: linear-gradient(
+        145deg,
+        #192820,
+        #121b17
+    );
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    min-height: 135px;
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease;
+}
+
+[data-testid="stMetric"]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        transparent
+    );
+}
+
+[data-testid="stMetric"]:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--primary);
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+/* BOTÕES */
+
+.stButton > button,
+.stDownloadButton > button,
+.stFormSubmitButton > button {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 0.65rem 1.2rem;
+    min-height: 44px;
+    font-weight: 650;
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover,
+.stFormSubmitButton > button:hover {
+    background: var(--surface-hover);
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+button[kind="primary"] {
+    background: var(--primary) !important;
+    color: #07150d !important;
+    border: none !important;
+    font-weight: 750 !important;
+}
+
+button[kind="primary"]:hover {
+    background: var(--primary-dark) !important;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* CAMPOS DE ENTRADA */
+
+[data-baseweb="input"],
+[data-baseweb="select"] > div,
+[data-baseweb="textarea"] {
+    background: #101a15 !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 10px !important;
+    transition: border-color 0.2s ease;
+}
+
+[data-baseweb="input"]:focus-within,
+[data-baseweb="select"] > div:focus-within,
+[data-baseweb="textarea"]:focus-within {
+    border-color: var(--primary) !important;
+}
+
+input, textarea {
+    color: var(--text) !important;
+}
+
+[data-testid="stWidgetLabel"] {
+    font-weight: 600;
+}
+
+/* FORMULÁRIOS */
+
+[data-testid="stForm"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+}
+
+/* TABELAS */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+[data-testid="stTable"] table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+[data-testid="stTable"] th {
+    background: #1a2c22;
+    color: var(--primary);
+    padding: 14px;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+[data-testid="stTable"] td {
+    background: var(--surface);
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+[data-testid="stTable"] tr:hover td {
+    background: var(--surface-hover);
+}
+
+/* ABAS */
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+    background: var(--surface);
+    padding: 6px;
+    border-radius: 12px;
+}
+
+.stTabs [data-baseweb="tab"] {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.stTabs [aria-selected="true"] {
+    background: rgba(57, 229, 140, 0.12);
+    color: var(--primary) !important;
+}
+
+.stTabs [data-baseweb="tab-highlight"] {
+    background: var(--primary);
+}
+
+/* EXPANDERS */
+
+[data-testid="stExpander"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+/* CONTAINERS */
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-color: var(--border);
+    border-radius: var(--radius);
+}
+
+/* GRÁFICOS */
+
+[data-testid="stPlotlyChart"] {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    background: var(--surface);
+}
+
+/* BARRAS DE PROGRESSO */
+
+.stProgress [role="progressbar"] {
+    border-radius: 20px;
+}
+
+.stProgress [role="progressbar"] > div {
+    background: linear-gradient(
+        90deg,
+        #169e58,
+        #39e58c
+    );
+}
+
+/* SEPARADORES */
+
+hr {
+    border-color: var(--border) !important;
+}
+
+/* BARRA DE ROLAGEM */
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #304b3c;
+    border-radius: 10px;
+}
+
+/* COMPONENTES PERSONALIZADOS */
+
+.onl-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        110deg,
+        #172e22,
+        #102019,
+        #0c1511
+    );
+    border: 1px solid #2b4938;
+    border-radius: 20px;
+    padding: 36px;
+    margin-bottom: 24px;
+}
+
+.onl-hero::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    top: -70px;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(57, 229, 140, 0.15);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px rgba(57, 229, 140, 0.03),
+        0 0 0 70px rgba(57, 229, 140, 0.02);
+    pointer-events: none;
+}
+
+.onl-eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 750;
+    text-transform: uppercase;
+}
+
+.onl-title {
+    color: var(--text);
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 850;
+    letter-spacing: -1.5px;
+    margin: 12px 0;
+}
+
+.onl-subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 600px;
+}
+
+.onl-section {
+    border-left: 3px solid var(--primary);
+    padding-left: 14px;
+    margin: 28px 0 18px;
+}
+
+.onl-section-title {
+    font-size: 21px;
+    font-weight: 750;
+    color: var(--text);
+}
+
+.onl-section-description {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* CARTÕES DE JOGADORES */
+
+.onl-player {
+    background: linear-gradient(
+        145deg,
+        #1a2c22,
+        #111a15
+    );
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 12px;
+    transition: all 0.2s ease;
+}
+
+.onl-player:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.onl-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
+    background: #294c38;
+    color: var(--primary);
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.onl-player-name {
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.onl-player-info {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.onl-player-value {
+    color: var(--primary);
+    font-size: 24px;
+    font-weight: 800;
+    margin-top: 16px;
+}
+
+.onl-player-label {
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* HABILIDADES */
+
+.onl-skill {
+    margin-bottom: 13px;
+}
+
+.onl-skill-header {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.onl-skill-track {
+    height: 7px;
+    background: #26392f;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.onl-skill-fill {
+    height: 100%;
+    border-radius: 20px;
+}
+
+/* RODAPÉ */
+
+.onl-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 45px;
+    padding-top: 20px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+    .block-container {
+        padding: 1rem;
+    }
+
+    .onl-hero {
+        padding: 24px;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 2rem !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* ======================================
+   CONQUISTAS - VISUAL COMPACTO
+   ====================================== */
+
+.onl-achievements {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.onl-achievement-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    transition: background 0.2s ease;
+    border-radius: 6px;
+}
+
+.onl-achievement-row:hover {
+    background: rgba(57,229,140,0.04);
+}
+
+.onl-achievement-icon {
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.onl-achievement-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.onl-achievement-name {
+    color: #F1F5F3;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.onl-achievement-years {
+    color: #84988E;
+    font-size: 11px;
+    margin-top: 4px;
+    line-height: 1.5;
+}
+
+.onl-achievement-count {
+    background: #20332B;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 700;
+    min-width: 44px;
+    text-align: center;
+    flex-shrink: 0;
+}
